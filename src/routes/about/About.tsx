@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion, type Variants } from "framer-motion";
 import { ArrowBigLeftDashIcon } from "lucide-react";
 import PageContainer from "../../components/PageContainer";
+import { Link } from "react-router";
 const containerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.12 } },
@@ -27,13 +28,13 @@ export default function About() {
           {/* Header */}
           <motion.header className="mb-16" variants={itemVariants}>
             <div className="flex gap-4 sm:gap-6 items-center">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className=" w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center text-(--s-h-green) hover:text-(--s-green) hover:scale-110 transition-all duration-150 shrink-0 "
                 aria-label="Go back to homepage"
               >
                 <ArrowBigLeftDashIcon className="w-full h-full relative top-1.5" />
-              </a>
+              </Link>
               <h1 className="text-4xl sm:text-5xl font-semibold text-(--s-h-green) lowercase">
                 about me
               </h1>
@@ -154,13 +155,13 @@ export default function About() {
           <motion.section className="mt-12" variants={itemVariants}>
             <p className="text-(--t-h-green)/40 text-sm lowercase text-center">
               want the professional details? check out my{" "}
-              <a href="/cv" className="font-bold">
+              <Link to="/cv" className="font-bold">
                 cv
-              </a>
+              </Link>
               . curious about what i've built? have a look at{" "}
-              <a href="/projects" className="font-bold">
+              <Link to="/projects" className="font-bold">
                 my projects
-              </a>
+              </Link>
               .
             </p>
           </motion.section>

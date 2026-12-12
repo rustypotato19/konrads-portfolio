@@ -2,7 +2,7 @@
 // Last Accessed 15th June 2026
 // Modified for modularity and TypeScript friendliness
 
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import type { ExploreCardItem, ExploreCardType } from "../../../types/types";
 
 export default function ExploreCards({ items }: ExploreCardType) {
@@ -24,13 +24,10 @@ export default function ExploreCards({ items }: ExploreCardType) {
 }
 
 function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
-  const navigate = useNavigate();
-
   if (!isMobile) {
     return (
-      <button
-        type="button"
-        onClick={() => navigate(link)}
+      <Link
+        to={link}
         className="
           w-fit p-4 rounded-xl
           border border-(--s-green)
@@ -58,6 +55,7 @@ function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
 
         {/* Background icon */}
         <Icon
+          aria-hidden="true"
           className="
             absolute z-10 -top-10 -right-10
             text-8xl
@@ -70,6 +68,7 @@ function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
 
         <div className="flex items-center gap-2 relative z-10">
           <Icon
+            aria-hidden="true"
             className="
               text-2xl
               text-(--s-h-green)
@@ -89,15 +88,14 @@ function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
             {title}
           </h3>
         </div>
-      </button>
+      </Link>
     );
   }
 
   /* Mobile */
   return (
-    <button
-      type="button"
-      onClick={() => navigate(link)}
+    <Link
+      to={link}
       className="
         w-full
         p-2 rounded-lg
@@ -129,6 +127,7 @@ function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
 
       {/* Background icon */}
       <Icon
+        aria-hidden="true"
         className="
           absolute z-10 -top-6 -right-6
           text-5xl
@@ -152,6 +151,7 @@ function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
       >
         {/* Small icon */}
         <Icon
+          aria-hidden="true"
           className="
             text-lg
             text-(--s-h-green)
@@ -174,6 +174,6 @@ function ExploreCard({ title, link, isMobile, icon: Icon }: ExploreCardItem) {
           {title}
         </h3>
       </div>
-    </button>
+    </Link>
   );
 }

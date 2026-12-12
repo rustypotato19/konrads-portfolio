@@ -13,15 +13,13 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import type { DropdownItem, DropdownType } from "../../types/types";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useDisplayContext } from "../../contexts/display/DisplayContext";
 
 export default function DropdownMenu({ items }: DropdownType) {
   const loc = useLocation();
 
   const [open, setOpen] = useState<boolean>(false);
-
-  const [actionDisabled, setActionDisabled] = useState<boolean>(false);
 
   const { isSmallScreen } = useDisplayContext();
 
@@ -37,34 +35,36 @@ export default function DropdownMenu({ items }: DropdownType) {
 
   return (
     <div className="flex items-center justify-center">
-      <div
-        className="w-screen h-screen absolute inset-0"
-        onClick={() => {
-          if (!actionDisabled) setOpen(false);
-        }}
-      />
+      {open && (
+        <button
+          type="button"
+          className="fixed inset-0 z-0 cursor-default"
+          aria-label="Close navigation menu"
+          aria-hidden="true"
+          tabIndex={-1}
+          onClick={() => setOpen(false)}
+        />
+      )}
       <motion.div animate={open ? "open" : "closed"} className="relative z-10">
         <button
-          onClick={() => {
-            if (!actionDisabled) setOpen((x) => !x);
-            setTimeout(() => {
-              setActionDisabled(true);
-            }, 50);
-            setTimeout(() => {
-              setActionDisabled(false);
-            }, 1500);
-          }}
+          type="button"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+          onClick={() => setOpen((previous) => !previous)}
           className="flex items-center gap-2 px-3 py-2 rounded-md text-(--p-green) bg-(--s-green) hover:bg-(--s-h-green) transition-all"
-          disabled={actionDisabled}
         >
-          <motion.span variants={iconVariants}>
+          <motion.span variants={iconVariants} aria-hidden="true">
             <ChevronDown />
           </motion.span>
         </button>
 
         <motion.ul
+          id="primary-navigation"
           initial={wrapperVariants.closed}
           variants={wrapperVariants}
+          aria-hidden={!open}
+          inert={!open}
           style={{ originY: "top", translateX: "-50%" }}
           className={`flex flex-col gap-2 p-1 rounded-lg bg-(--s-green) shadow-xl absolute top-[120%] left-[50%] w-fit overflow-hidden ${isSmallScreen && "-translate-x-7.5"}`}
         >
@@ -105,22 +105,19 @@ const Option = ({
   setOpen: Dispatch<SetStateAction<boolean>>;
   hidden: boolean;
 }) => {
-  const navigate = useNavigate();
-
   return (
-    <motion.li
-      variants={itemVariants}
-      onClick={() => {
-        navigate(link);
-        setOpen(false);
-      }}
-      hidden={hidden}
-      className="flex items-center gap-2 w-full p-2 text-xs font-medium whitespace-nowrap rounded-md hover:bg-(--p-green) text-(--p-green) hover:text-(--p-h-green) transition-colors cursor-pointer"
-    >
-      <motion.span variants={actionIconVariants}>
-        <Icon size={24} />
-      </motion.span>
-      <span>{text}</span>
+    <motion.li variants={itemVariants} hidden={hidden}>
+      <Link
+        to={link}
+        onClick={() => setOpen(false)}
+        tabIndex={hidden ? -1 : undefined}
+        className="flex items-center gap-2 w-full p-2 text-xs font-medium whitespace-nowrap rounded-md hover:bg-(--p-green) text-(--p-green) hover:text-(--p-h-green) transition-colors"
+      >
+        <motion.span variants={actionIconVariants} aria-hidden="true">
+          <Icon size={24} />
+        </motion.span>
+        <span>{text}</span>
+      </Link>
     </motion.li>
   );
 };

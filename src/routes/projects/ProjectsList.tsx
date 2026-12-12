@@ -9,6 +9,7 @@ import {
 import PageContainer from "../../components/PageContainer";
 import { projectsData } from "../../data/projects/Projects";
 import type { Project } from "../../types/types";
+import { Link } from "react-router";
 
 import "./projectList.css";
 
@@ -68,8 +69,8 @@ export default function ProjectsList() {
         {/* Header */}
         <header className="mb-10">
           <div className="flex items-center gap-3 sm:gap-5">
-            <a
-              href="/projects"
+            <Link
+              to="/projects"
               className="
                 w-10 h-10
                 flex items-center justify-center
@@ -82,7 +83,7 @@ export default function ProjectsList() {
               aria-label="Back to project dashboard"
             >
               <ArrowBigLeftDashIcon className="w-8 h-8 sm:w-12 sm:h-12" />
-            </a>
+            </Link>
 
             <div>
               <h1 className="text-4xl sm:text-5xl font-semibold text-(--s-h-green) lowercase">
@@ -122,7 +123,11 @@ export default function ProjectsList() {
                 "
               />
 
+              <label htmlFor="project-search" className="sr-only">
+                Search projects
+              </label>
               <input
+                id="project-search"
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -143,7 +148,11 @@ export default function ProjectsList() {
             </div>
 
             {/* Language */}
+            <label htmlFor="project-language" className="sr-only">
+              Filter by primary language
+            </label>
             <select
+              id="project-language"
               value={language}
               onChange={(event) => setLanguage(event.target.value)}
               className="

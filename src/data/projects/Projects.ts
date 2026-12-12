@@ -31,18 +31,18 @@ export const projectsData: Project[] = [
     primary_lang: "typescript",
     keywords: ["gamification", "environment", "environmental awareness", "research", "ux research", "web application", "react", "express", "sql", "dissertation",],
     github: "https://github.com/rustypotato19/gamification-experiment",
-    live: "https://dissertation.aboutkonrad.com",
+    // live: "https://dissertation.aboutkonrad.com",
     featured: false,
   },
 
   {
     title: "simple times tables web app",
     description: 'a "no-bs" times tables practice web app',
-    stack: ["react", "express", "sql", "ux research"],
+    stack: ["react", "typescript", "tailwind"],
     primary_lang: "typescript",
     keywords: ["education", "maths", "times tables", "practice", "learning", "gamification", "web app", "react",],
     github: "https://github.com/rustypotato19/react-times-tables-app",
-    live: "https://tt.aboutkonrad.com",
+    // live: "https://tt.aboutkonrad.com",
     featured: true,
   },
 ];

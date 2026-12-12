@@ -3,6 +3,7 @@ import { motion, type Variants } from "framer-motion";
 import PageContainer from "../../components/PageContainer";
 import { validateEmailFormat } from "../../utils/regex";
 import { ArrowBigLeftDashIcon } from "lucide-react";
+import { Link } from "react-router";
 
 const containerVariants = {
   hidden: {},
@@ -52,7 +53,7 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
-  const [statusMessage, setStatusMEssage] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -61,32 +62,41 @@ export default function Contact() {
 
     if (status === "error") {
       setStatus("idle");
+      setStatusMessage(null);
     }
   }
 
-  async function handleSubmit(e: React.SubmitEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
 
     if (!validateEmailFormat(form.email)) {
       setStatus("error");
-      setStatusMEssage("Invalid Email.");
+      setStatusMessage("Invalid Email.");
       return;
     }
 
-    const response = await fetch("https://aboutkonrad.com/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
+    try {
+      const response = await fetch(
+        import.meta.env.VITE_CONTACT_API_URL || "/api/contact",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(form),
+        },
+      );
 
-    if (response.ok) {
+      if (!response.ok) {
+        throw new Error("Contact request failed.");
+      }
+
       setStatus("sent");
-      setStatusMEssage(null);
+      setStatusMessage(null);
       setForm({ name: "", email: "", message: "" });
       setTimeout(() => setStatus("idle"), 2000);
-    } else {
-      setStatus("idle");
+    } catch {
+      setStatus("error");
+      setStatusMessage("Unable to send message. Please try again.");
     }
   }
 
@@ -101,8 +111,8 @@ export default function Contact() {
         {/* Header */}
         <motion.header className="mb-16 flex flex-col" variants={itemVariants}>
           <div className="flex gap-3 sm:gap-5 max-w-fit items-center">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="
                 w-10 h-10
                 flex items-center justify-center
@@ -114,7 +124,7 @@ export default function Contact() {
               aria-label="Go back to homepage"
             >
               <ArrowBigLeftDashIcon className="w-8 h-8 sm:w-12 sm:h-12 relative top-1.5" />
-            </a>
+            </Link>
 
             <h1 className="text-4xl sm:text-5xl font-semibold text-(--s-h-green) lowercase">
               contact
@@ -244,7 +254,7 @@ export default function Contact() {
               <motion.div variants={itemVariants}>
                 <motion.button
                   type="submit"
-                  disabled={status !== "idle"}
+                  disabled={status === "sending" || status === "sent"}
                   whileHover={
                     status === "idle"
                       ? {
@@ -314,12 +324,16 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 function Input({ label, ...props }: InputProps) {
   return (
     <div className="flex flex-col">
-      <label className="text-sm text-(--s-h-green)/70 lowercase mb-2">
+      <label
+        htmlFor={props.name}
+        className="text-sm text-(--s-h-green)/70 lowercase mb-2"
+      >
         {label}
       </label>
 
       <input
         {...props}
+        id={props.name}
         required
         className="
           rounded-xl
@@ -345,12 +359,16 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 function Textarea({ label, ...props }: TextareaProps) {
   return (
     <div className="flex flex-col">
-      <label className="text-sm text-(--s-h-green)/70 lowercase mb-2">
+      <label
+        htmlFor={props.name}
+        className="text-sm text-(--s-h-green)/70 lowercase mb-2"
+      >
         {label}
       </label>
 
       <textarea
         {...props}
+        id={props.name}
         required
         rows={5}
         className="

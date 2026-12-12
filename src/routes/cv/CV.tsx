@@ -8,6 +8,7 @@ import {
   XIcon,
 } from "lucide-react";
 import PageContainer from "../../components/PageContainer";
+import { Link } from "react-router";
 
 const containerVariants = {
   hidden: {},
@@ -149,13 +150,13 @@ export default function CV() {
             {/* Header */}
             <motion.header variants={itemVariants} className="flex flex-col">
               <div className="flex gap-3 sm:gap-5 max-w-fit items-center">
-                <a
-                  href="/"
+                <Link
+                  to="/"
                   className=" w-10 h-10 flex items-center justify-center text-(--s-h-green) hover:text-(--s-green) hover:scale-110 transition-all duration-150 shrink-0 "
                   aria-label="Go back to homepage"
                 >
                   <ArrowBigLeftDashIcon className="w-8 h-8 sm:w-12 sm:h-12 relative top-1.5" />
-                </a>
+                </Link>
                 <h1 className="text-4xl sm:text-5xl font-semibold text-(--s-h-green) lowercase">
                   my experience
                 </h1>
@@ -369,12 +370,12 @@ export default function CV() {
           className=" mt-16 pt-8 border-t border-(--s-green)/20 text-sm text-(--t-h-green)/60 lowercase "
         >
           interested in working together?
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className=" text-(--s-h-green) hover:text-(--t-h-green) transition "
           >
             get in touch →
-          </a>
+          </Link>
         </motion.footer>
       </motion.div>
       {/* Experience Modal */}

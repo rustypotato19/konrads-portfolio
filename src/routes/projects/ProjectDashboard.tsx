@@ -11,6 +11,7 @@ import {
 import PageContainer from "../../components/PageContainer";
 import { projectsData } from "../../data/projects/Projects";
 import type { Project } from "../../types/types";
+import { Link } from "react-router";
 
 const containerVariants: Variants = {
   hidden: {},
@@ -79,8 +80,8 @@ export default function ProjectDashboard() {
         {/* Header */}
         <motion.header variants={itemVariants} className="mb-12">
           <div className="flex items-center gap-3 sm:gap-5">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="
                 w-10 h-10
                 flex items-center justify-center
@@ -93,7 +94,7 @@ export default function ProjectDashboard() {
               aria-label="Go back to homepage"
             >
               <ArrowBigLeftDashIcon className="w-8 h-8 sm:w-12 sm:h-12 relative top-1.5" />
-            </a>
+            </Link>
 
             <h1 className="text-4xl sm:text-5xl font-semibold text-(--s-h-green) lowercase">
               my project dashboard
@@ -193,8 +194,8 @@ export default function ProjectDashboard() {
                 </h2>
               </div>
 
-              <a
-                href="/projects/all"
+              <Link
+                to="/projects/all"
                 className="
                   flex items-center gap-1
                   text-sm
@@ -206,7 +207,7 @@ export default function ProjectDashboard() {
               >
                 view all
                 <ArrowUpRightIcon className="w-3.5 h-3.5" />
-              </a>
+              </Link>
             </div>
 
             <div className="flex gap-5 overflow-x-auto pb-4 snap-x">
@@ -250,8 +251,8 @@ export default function ProjectDashboard() {
             </p>
           </div>
 
-          <a
-            href="/projects/all"
+          <Link
+            to="/projects/all"
             className="
               shrink-0
               rounded-lg
@@ -266,7 +267,7 @@ export default function ProjectDashboard() {
             "
           >
             explore projects →
-          </a>
+          </Link>
         </motion.section>
 
         {/* Footer */}
@@ -282,12 +283,12 @@ export default function ProjectDashboard() {
           "
         >
           interested in working together?{" "}
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className="text-(--s-h-green) hover:text-(--t-h-green) transition"
           >
             get in touch →
-          </a>
+          </Link>
         </motion.footer>
       </motion.main>
     </PageContainer>

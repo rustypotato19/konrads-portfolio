@@ -17,16 +17,19 @@ html {
   background-image: linear-gradient(180deg, var(--p-green), black);
 }
 
-div {
-  transition-property: all;
-  transition-timing-function: var(
-    --tw-ease,
-    var(--default-transition-timing-function) /* cubic-bezier(0.4, 0, 0.2, 1) */
-  );
-  transition-duration: var(
-    --tw-duration,
-    var(--default-transition-duration) /* 150ms */
-  );
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--t-green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 button:hover {

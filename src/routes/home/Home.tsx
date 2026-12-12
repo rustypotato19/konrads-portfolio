@@ -4,7 +4,6 @@ import PageContainer from "../../components/PageContainer";
 import { useDisplayContext } from "../../contexts/display/DisplayContext";
 import type { CardType, ExploreCardType } from "../../types/types";
 import { BsEnvelope, BsGithub, BsInstagram, BsLinkedin } from "react-icons/bs";
-import getRandom from "../../utils/getRandom";
 import SocialCards from "../../components/cards/social-card/SocialCard";
 import ExploreCards from "../../components/cards/explore-card/ExploreCard";
 import {
@@ -149,7 +148,7 @@ export default function Home() {
 
                 {introMessages.map((m) => (
                   <motion.p
-                    key={getRandom() * getRandom()}
+                    key={m}
                     variants={itemVariants}
                     className="text-(--t-h-green)/50 w-full lowercase text-sm"
                   >
@@ -164,9 +163,9 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={itemVariants} className="w-full px-4">
-              <h1 className="w-full text-(--s-h-green) text-left text-2xl font-semibold">
+              <h2 className="w-full text-(--s-h-green) text-left text-2xl font-semibold">
                 Explore this site
-              </h1>
+              </h2>
               <ExploreCards items={exploreItems.items} />
             </motion.div>
           </div>
@@ -190,7 +189,7 @@ export default function Home() {
 
                 {introMessages.map((m) => (
                   <motion.p
-                    key={getRandom() * getRandom()}
+                    key={m}
                     variants={itemVariants}
                     className="text-(--t-h-green)/50 w-2/3 lowercase"
                   >
@@ -201,16 +200,16 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={itemVariants} className="w-5/8">
-              <h1 className="w-full text-(--s-h-green) text-left text-2xl font-semibold">
+              <h2 className="w-full text-(--s-h-green) text-left text-2xl font-semibold">
                 Socials
-              </h1>
+              </h2>
               <SocialCards items={cardItems.items} />
             </motion.div>
 
             <motion.div variants={itemVariants} className="w-5/8">
-              <h1 className="w-full text-(--s-h-green) text-left text-2xl font-semibold">
+              <h2 className="w-full text-(--s-h-green) text-left text-2xl font-semibold">
                 Explore this site
-              </h1>
+              </h2>
               <ExploreCards items={exploreItems.items} />
             </motion.div>
           </div>
